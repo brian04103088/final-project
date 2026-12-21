@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的冰箱｜剩食鍊金術</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163e32;--pine:#186048;--muted:#567066;--rule:#dbe3d9}
+body{margin:0;background:#f6f6ec;color:var(--ink);font:16px/1.6 "PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1040px;margin:auto;padding:0 32px 40px}
+header,.brand,.row,li,.heading{display:flex;align-items:center;justify-content:space-between}
+header{height:84px;border-bottom:1px solid #ced9c9}
+.brand{font-weight:750;font-size:21px;letter-spacing:.06em;gap:10px}
+header small{font-size:12px;font-weight:650;letter-spacing:.17em;color:var(--muted)}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}
+h1,h2,p,ul{margin:0}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.32;letter-spacing:.04em;font-weight:800}
+.hero p{margin-top:8px;color:var(--muted)}
+.art{width:234px;max-width:36%;margin-right:3%}
+.grid{display:grid;grid-template-columns: .94fr 1.06fr;gap:22px}
+.card{border:1px solid var(--rule);border-radius:23px;background:#fffefa;padding:28px 30px 20px;box-shadow:0 4px 0 #113f2705}
+h2{font-size:22px;letter-spacing:.05em}
+.heading{margin-bottom:20px;gap:8px}
+.count{background:#e1efdd;color:#275c3a;padding:3px 13px;border-radius:18px;font-size:14px;font-weight:600}
+label{display:block;font-size:15px;font-weight:600}
+.row{gap:14px;margin-top:15px}
+.row label:first-child{flex:1;min-width:0}
+.row label:last-child{width:33%}
+input,select,button{font:inherit;font-size:16px;width:100%;height:49px;color:inherit;border-radius:11px}
+input,select{font-weight:400;background:#fff;border:1px solid #bbcdbf;margin-top:6px;padding:0 12px}
+input::placeholder{color:#78877d}
+button{background:var(--pine);color:white;border:0;margin-top:24px;font-weight:650;letter-spacing:.06em;cursor:pointer}
+button:hover{background:#124b37}
+:focus-visible{outline:3px solid #e6a343;outline-offset:2px}
+#message{margin-top:9px;font-size:14px;min-height:23px;color:var(--pine)}
+#message.error{color:#a22c14}
+[aria-invalid=true]{border-color:#b5311b}
+ul{padding:0;list-style:none}
+li{border-top:1px solid var(--rule);padding:17px 0;gap:14px}
+li b{margin-right:auto;font-size:18px;overflow-wrap:anywhere}
+li span{font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+li svg{flex:none;width:52px;height:52px}
+footer{display:flex;align-items:flex-start;justify-content:center;gap:8px;margin-top:22px;font-size:14px;color:var(--muted)}
+footer svg{flex:none;margin-top:2px}
+@media(max-width:730px){
+main{padding:0 17px 26px;max-width:550px}
+header{height:64px}.brand{font-size:18px}header small{font-size:10px}
+.hero{padding:26px 0}.hero p{font-size:14px;max-width:15em}.art{margin:0;width:31%}
+.grid{grid-template-columns:1fr;gap:16px}.card{padding:20px 20px 12px}
+.heading{margin-bottom:14px}h2{font-size:20px}li{padding:13px 0}footer{font-size:13px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="tomato" viewBox="0 0 56 56">
+<circle cx="28" cy="28" r="28" fill="#fae7da"/>
+<path fill="#ed6949" d="M27 17C9 10 5 39 24 44C47 50 52 12 31 17Z"/>
+<path fill="#b8432c" d="M39 21q6 19-19 21c17 10 32-13 19-21"/>
+<path fill="#2b7642" d="M27 17l-10-5 5 7-6 3 10-1 2 7 3-8 9 2-6-5 4-5-9 4 2-7-4 1Z"/>
+<path fill="none" stroke="#ffbea3" stroke-linecap="round" stroke-width="3" d="M17 26q-2 3-1 6"/>
+</symbol>
+<symbol id="milk" viewBox="0 0 56 56">
+<circle cx="28" cy="28" r="28" fill="#e0efef"/>
+<path fill="#fff" stroke="#407286" stroke-linejoin="round" d="M16 21l7-7V9h14v5l4 7v23l-7 3H16Z"/>
+<path fill="#78aebc" d="M16 21l7-7h14l-4 7Zm0 5h17v14H16Z"/>
+<path fill="#41758a" d="M33 21l4-7 4 7v23l-8 3ZM23 9h14v4H23Z"/>
+<path fill="white" d="M25 28q-8 10 0 10t0-10"/>
+</symbol>
+<symbol id="egg" viewBox="0 0 56 56">
+<circle cx="28" cy="28" r="28" fill="#f9edd2"/>
+<path fill="#ce8953" d="M23 11C13 11 2 42 21 42s10-31 2-31"/>
+<path fill="#fffdf9" d="M35 13C23 13 11 47 33 47S45 13 35 13"/>
+<circle cx="34" cy="34" r="8.5" fill="#f5b22e"/>
+</symbol>
+<symbol id="leaf" viewBox="0 0 56 56">
+<circle cx="28" cy="28" r="28" fill="#e3efd8"/>
+<path fill="#649451" d="M16 37Q6 16 43 12q-2 36-27 25"/>
+<path stroke="#265d41" stroke-width="3" stroke-linecap="round" d="M14 43l20-21"/>
+</symbol>
+</defs></svg>
+<main>
+<header>
+<div class="brand"><svg width="35" height="38" viewBox="0 0 36 39" aria-hidden="true">
+<path d="M12 13h12m-9 0v7L5 32q-2 4 3 4h20q5 0 3-4L21 20v-7" stroke="#14513b" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M11 29q7-7 14 0l3 4H8Z" fill="#e39335"/><path d="M18 11Q16 1 30 1q-1 11-12 10M16 11Q6 12 5 4q10-1 11 7" fill="#438553"/></svg>剩食鍊金術</div>
+<small>PANTRY ALCHEMY</small>
+</header>
+<div class="hero">
+<div><h1>我的冰箱</h1><p>記下手邊的食材，買菜前先看一眼。</p></div>
+<svg class="art" viewBox="0 0 254 151" aria-hidden="true">
+<ellipse fill="#dfe6d3" cx="132" cy="138" rx="118" ry="8"/>
+<g transform="rotate(-17 80 95)">
+<rect x="60" y="7" width="42" height="111" rx="21" fill="#e7a645"/>
+<path d="M65 28l18 7m-20 11 18 7m-19 12 19 7" stroke="#ffdd94" fill="none" stroke-width="6" stroke-linecap="round"/></g>
+<path d="M105 84V42l10-14v-9h37v9l10 14v47" fill="#fffefa" stroke="#316355" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M105 42h41l6-14h-37m31 14 6-14 10 14v45h-16" fill="#88bcb5"/>
+<path d="M115 19h37v8h-37m-10 28h41v21h-41" fill="#2f776a"/>
+<path fill="#508648" d="M162 83Q132 46 171 26q12 8 8 35 11-57 45-50-1 25-32 52 31-34 52-16-5 22-53 33Z"/>
+<path fill="none" stroke="#bbd58c" stroke-width="3" d="M191 78l31-25m-42 20 26-44m-32 42-6-22"/>
+<path d="M49 74h163l-16 56q-2 8-14 8H78q-11 0-13-9Z" fill="#388364"/>
+<rect x="43" y="70" width="175" height="13" rx="6" fill="#174e3c"/>
+<path fill="none" stroke="#b4d597" stroke-width="7" stroke-linecap="round" d="M82 96l6 26m17-26 3 26m21-26v26m24-26-3 26m26-26-6 26"/>
+<use href="#tomato" width="63" height="63" x="1" y="80"/>
+<use href="#egg" width="50" height="50" x="187" y="95"/>
+<path fill="#e4a126" d="M24 37l3 11 10 3-10 3-3 11-3-11-11-3 11-3zm207 39 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+</svg>
+</div>
+<div class="grid">
+<form class="card" id="entry" novalidate autocomplete="off">
+<div class="heading"><h2>新增食材</h2></div>
+<label>食材名稱<input id="foodName" placeholder="例如：雞蛋" aria-describedby="message" required></label>
+<div class="row">
+<label>數量<input id="quantity" inputmode="decimal" placeholder="例如：6" aria-describedby="message" required></label>
+<label>單位<select id="unit" aria-describedby="message"><option>顆</option><option>瓶</option><option>包</option><option>盒</option><option>份</option><option>公克</option><option>公斤</option><option>毫升</option><option>公升</option></select></label>
+</div>
+<button type="submit"><span aria-hidden="true">＋ </span>加入冰箱</button>
+<p role="status" id="message"></p>
+</form>
+<section class="card" aria-labelledby="stock">
+<div class="heading"><h2 id="stock">庫存清單</h2><span class="count" id="count"></span></div>
+<ul id="list"></ul>
+</section>
+</div>
+<footer><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 6v2m0 2v5"/></svg>資料暫存在這個分頁，重新整理後會回到原本的兩筆食材。</footer>
+</main>
+<script>
+const items = [
+  {itemId:'2', foodName:'番茄', quantity:2, unit:'顆'},
+  {itemId:'1', foodName:'牛奶', quantity:1, unit:'瓶'}
+];
+const byId = id => document.getElementById(id);
+const form = byId('entry'), food = byId('foodName'), qty = byId('quantity'), unit = byId('unit');
+const message = byId('message');
+const units = Array.from(unit.options, option => option.value);
+
+function renderInventory(){
+  byId('count').textContent = '共 ' + items.length + ' 筆';
+  byId('list').replaceChildren(...items.map(item => {
+    const row = document.createElement('li');
+    const icon = /蛋$/.test(item.foodName) ? 'egg' : /番茄|蕃茄/.test(item.foodName) ? 'tomato' : /牛奶|鮮乳/.test(item.foodName) ? 'milk' : 'leaf';
+    row.innerHTML = '<svg aria-hidden="true"><use href="#' + icon + '"/></svg><b></b><span></span>';
+    row.querySelector('b').textContent = item.foodName;
+    row.querySelector('span').textContent = item.quantity + ' ' + item.unit;
+    return row;
+  }));
+}
+function rejectField(field, text){
+  message.className = 'error';
+  message.textContent = text;
+  field.setAttribute('aria-invalid','true');
+  field.focus();
+}
+function addItem(event){
+  event.preventDefault();
+  for (const field of [food,qty,unit]) field.removeAttribute('aria-invalid');
+  const foodName = food.value.trim(), raw = qty.value.trim(), quantity = Number(raw);
+  if (!foodName) return rejectField(food,'請填寫食材名稱');
+  if (!/^\d+(\.\d+)?$/.test(raw) || !Number.isFinite(quantity) || quantity <= 0)
+    return rejectField(qty,'數量請填大於 0 的數字');
+  if (!units.includes(unit.value)) return rejectField(unit,'請選擇清單中的單位');
+  items.unshift({itemId:String(items.length+1),foodName,quantity,unit:unit.value});
+  renderInventory();
+  message.className = '';
+  message.textContent = '已加入' + foodName + ' ' + quantity + ' ' + unit.value;
+  form.reset();
+  food.focus();
+}
+form.addEventListener('submit',addItem);
+form.reset();
+renderInventory();
+</script>
+</body>
+</html>
